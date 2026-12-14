@@ -59,9 +59,9 @@ function scene() {
   // where the dragon is: behind the logo, beside the first statement, around the light, beside the email
   const it = intro.getBoundingClientRect(), ct = contact.getBoundingClientRect();
   if (want.tunnel > .02 && ct.top > H) Object.assign(d, { helix: 1, a: ease(clamp((left - .3) / .5, 0, 1)), flip: side, turn: 0 });
-  else if (ct.top < H * 1.1) { const g = clamp((H - ct.top) / ct.height, 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .16 : .355) * side, y: -.95 + g * .95, s: small ? .95 : 1.12, turn: .06, a: small ? .5 : 1 }); }
-  else if (h < 1 && it.top > H * .98) Object.assign(d, { helix: 0, flip: 1, x: small ? .02 : .015, y: (small ? .0 : -.10) + h * .5, s: (small ? 1.12 : 1.5) + h * .5, turn: 0, a: 1 - ease(clamp((h - .45) / .4, 0, 1)) });
-  else if (it.bottom > -H * .2) { const g = clamp((H - it.top) / (it.height + H), 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .2 : .375) * side, y: -1.05 + g * 2.1, s: small ? 1.5 : 1.36, turn: 0, a: small ? .45 : 1 }); }
+  else if (ct.top < H * 1.1) { const g = clamp((H - ct.top) / ct.height, 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .16 : .355) * side, y: -1 + g * .945, s: small ? .9 : .98, turn: .06, a: small ? .5 : 1 }); }
+  else if (h < 1 && it.top > H * .98) Object.assign(d, { helix: 0, flip: 1, x: small ? .02 : .015, y: (small ? -.035 : -.19) + h * .5, s: (small ? 1.08 : 1.42) + h * .5, turn: 0, a: 1 - ease(clamp((h - .45) / .4, 0, 1)) });
+  else if (it.bottom > -H * .2) { const g = clamp((H - it.top) / (it.height + H), 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .2 : .345) * side, y: -1.05 + g * 2.1, s: small ? 1.5 : 1.36, turn: 0, a: small ? .45 : 1 }); }
   else d.a = 0;
 
   for (const e of says) { const b = e.getBoundingClientRect(), g = calm ? 1 : clamp((H * .88 - b.top) / (b.height + H * .34), 0, 1) * e.children.length; [...e.children].forEach((w, i) => { w.style.opacity = i < g ? 1 : .16; }); }

@@ -75,7 +75,7 @@ void main(){
   // breathing coils
   vec2 cc=vec2((.49-.5)*.5,.5-.46);vec2 d=q-cc;q+=d*.018*sin(time*.9)*exp(-dot(d,d)*30.);
   // head follows the pointer
-  vec2 nk=vec2((.54-.5)*.5,.5-.20);float hk=smoothstep(.29,.225,v)*smoothstep(.62,.46,uv.x);float an=gaze.x*hk;
+  vec2 nk=vec2((.52-.5)*.5,.5-.11);float hk=smoothstep(.25,.18,v)*smoothstep(.60,.42,uv.x);float an=gaze.x*hk;
   q=nk+mat2(cos(an),sin(an),-sin(an),cos(an))*(q-nk);q.y+=gaze.y*hk*.02;
   float ct=cos(turn),sn=sin(turn);q=mat2(ct,sn,-sn,ct)*q;
   vec3 A=vec3(at.xy+vec2(q.x*flip,q.y)*at.z,-10.);
@@ -85,14 +85,14 @@ void main(){
   vec3 X=mix(A,B,helix);far=helix*v;gl_Position=P*vec4(X,1.);}`, NOISE + `
 in vec2 uv;in float far;out vec4 o;uniform sampler2D T;uniform float alpha,reveal,time,flip;
 void main(){
-  vec3 t=texture(T,uv).rgb;                                   // coverage, light, bone; bright bone is gold (horns and claws)
+  vec3 t=texture(T,uv).rgb;                                   // coverage, light, petals
   float edge=uv.y+(n2(uv*vec2(9.,18.))-.5)*.16;float show=smoothstep(reveal+.02,reveal-.05,edge);
   vec3 c=mix(vec3(.225,.395,.250),vec3(.700,.985,.800),pow(t.g,1.05));
   float flow=sin(uv.y*26.+time*1.5+n2(uv*6.)*4.);c*=.95+.09*flow;
-  c=mix(c,mix(vec3(.84,.848,.753)*(.5+.5*min(1.,t.g*2.)),vec3(.94,.835,.19)*(.2+.8*t.g),smoothstep(.6,.75,t.g)),t.b*.95);
+  c=mix(c,mix(vec3(.42,.28,.05),vec3(.965,.865,.36),t.g),t.b);
   float wet=smoothstep(.07,0.,abs(edge-reveal))*step(reveal,1.1);c+=vec3(.4,.5,.4)*wet;
   float a=t.r*show*alpha;
-  vec2 e=(uv-vec2(.388,.2095))*vec2(.5,1.)*vec2(1.,1.35);float ey=exp(-dot(e,e)*26000.)+.35*exp(-dot(e,e)*1500.);
+  vec2 e=(uv-vec2(.281,.1386))*vec2(.5,1.)*vec2(1.,1.35);float ey=exp(-dot(e,e)*26000.)+.35*exp(-dot(e,e)*1500.);
   vec3 eye=vec3(1.,.96,.62)*ey*show*alpha*(1.-.96*step(.985,fract(time*.21)));
   c*=1.-.55*far;o=vec4(c*a+eye,a);if(a+ey*alpha<.004)discard;}`],
   card: [`in vec2 p;uniform mat4 P,M;uniform float bend;out vec2 uv;out float sh;
