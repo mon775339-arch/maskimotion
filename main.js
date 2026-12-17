@@ -17,7 +17,7 @@ const AR = {
   workH: 'أعمال مختارة', workP: 'انزل لتطير بين المشاريع، واضغط على أي كارت لتشاهد الفيلم.', open: 'شاهد الفيلم',
   tog: 'تعمل معي مباشرة، من أول استوري بورد حتى آخر رندر.', tog2: 'نبدأ من البريف. أرسم الاستوري بورد وأعرضه عليك، ثم نضيف ونحذف المشاهد معًا حتى يكتمل الفيلم.',
   servH: 'ماذا أصنع', s1: 'موشن جرافيك', s2: 'مونتاج', s3: 'ثري دي', s4: 'CGI', s5: 'مؤثرات بصرية', s6: 'ذكاء اصطناعي',
-  conH: 'لنصنع شيئًا يتحرك', conP: 'احكِ لي ماذا تبني، ولمن، وماذا تريد أن يشعر الناس عندما يرونه.', copy: 'انسخ البريد', place: 'مدينة السادات، المنوفية، مصر',
+  conH: 'لنصنع شيئًا يتحرك', conP: 'احكِ لي ماذا تبني، ولمن، وماذا تريد أن يشعر الناس عندما يرونه.', copy: 'انسخ البريد', wa: 'واتساب', logosH: 'براندات اشتغلت معاها', quotesH: 'العملاء بيقولوا إيه', place: 'مدينة السادات، المنوفية، مصر',
   close: 'إغلاق', prev: 'السابق', next: 'الفيلم التالي', copied: 'تم نسخ البريد', client: 'العميل', year: 'السنة', time: 'المدة'
 };
 const EN = { h1: 'Motion that moves brands', copied: 'Email address copied', client: 'Client', year: 'Year', time: 'Timeline' };
@@ -25,7 +25,7 @@ $$('[data-i]').forEach(e => EN[e.dataset.i] = e.textContent);
 for (const [to, from] of [[AR, SITE.ar], [EN, SITE.en]]) for (const k in from || {}) if (from[k]) to[k] = from[k];
 window.SITE_TEXT = { en: EN, ar: AR };
 $('.mail').textContent = EMAIL; $('.mail').href = 'mailto:' + EMAIL + '?subject=New%20motion%20project';
-if (INFO.phone) { $('.phone').textContent = INFO.phone; $('.phone').href = 'tel:' + INFO.phone.replace(/[^+\d]/g, ''); }
+if (INFO.phone) { $('.phone').textContent = INFO.phone; $('.phone').href = 'tel:' + INFO.phone.replace(/[^+\d]/g, ''); $('.wa').href = 'https://wa.me/' + INFO.phone.replace(/\D/g, ''); }
 for (const k of ['instagram', 'tiktok']) if (INFO[k]) $(k === 'tiktok' ? '.tiktok' : '.insta').href = INFO[k];
 if (SITE.sketch) $('.make img').src = SITE.sketch;
 document.documentElement.style.setProperty('--films', N);
@@ -39,8 +39,9 @@ if (!live) document.documentElement.classList.add('plain');
 const want = window.World.want, hero = $('.hero'), intro = $('.intro'), vortex = $('.vortex'), pin = $('.pin', vortex), contact = $('.contact'), now = $('.now'), index = $('.index'), play = $('.play'), inner = $('.inner');
 const rows = P.map((p, i) => { const li = el('li'), b = el('button'); b.type = 'button'; b.onclick = () => openCase(p.id); b.onfocus = () => { if (b.matches(':focus-visible')) go(i); }; li.append(b); index.append(li); return b; });
 const span = () => Math.max(1, vortex.offsetHeight - innerHeight);
-// the first 80% of the vortex visits the projects, the rest flies on into the light
-const go = i => live && scrollTo({ top: vortex.getBoundingClientRect().top + scrollY + span() * .8 * i / Math.max(1, N - 1) + 1, behavior: calm ? 'auto' : 'smooth' });
+// the first 90% of the vortex visits the projects, the rest flies on into the light (it was 80%: a long unlabeled tail)
+const VISIT = .9, OUT = .92;
+const go = i => live && scrollTo({ top: vortex.getBoundingClientRect().top + scrollY + span() * VISIT * i / Math.max(1, N - 1) + 1, behavior: calm ? 'auto' : 'smooth' });
 let front = -1;
 function scene() {
   const H = innerHeight, small = innerWidth < 820, side = lang === 'ar' ? -1 : 1, d = want.dragon;
@@ -50,18 +51,18 @@ function scene() {
   want.fly = clamp((h - .06) / .9, 0, 1); want.lamp = 1 - ease(clamp((h - .55) / .4, 0, 1)); want.rise = h * 1.5; want.land = 1 - ease(clamp((h - .6) / .4, 0, 1));
   $('.hero .pin').style.opacity = 1 - clamp(h * 5, 0, 1); play.style.visibility = h > .2 ? 'hidden' : ''; play.style.top = $('#world').clientHeight * (small ? .47 : .54) + 'px';
 
-  const f = clamp(q / .8, 0, 1) * (N - 1), k = Math.floor(f), r = f - k, held = k + r * r * r * (r * (r * 6 - 15) + 10);       // each film rests at the front
-  want.spin = held - (1 - came) * 6 + clamp((q - .84) / .16, 0, 1) * 9 + (1 - left) * 5;
+  const f = clamp(q / VISIT, 0, 1) * (N - 1), k = Math.floor(f), r = f - k, held = k + r * r * r * (r * (r * 6 - 15) + 10);       // each film rests at the front
+  want.spin = held - (1 - came) * 6 + clamp((q - OUT) / (1 - OUT), 0, 1) * 9 + (1 - left) * 5;
   want.tunnel = ease(clamp((came - .35) / .5, 0, 1)) * ease(clamp((left - .25) / .6, 0, 1));
-  const ui = came > .98 && q < .84 ? 1 : 0; for (const e of [now, index]) { e.style.opacity = ui; e.style.visibility = ui ? '' : 'hidden'; }
+  const ui = came > .98 && q < OUT ? 1 : 0; for (const e of [now, index]) { e.style.opacity = ui; e.style.visibility = ui ? '' : 'hidden'; }
   const n = clamp(Math.round(held), 0, N - 1); if (n !== front) { front = n; paintNow(); }
 
   // where the dragon is: behind the logo, beside the first statement, around the light, beside the email
   const it = intro.getBoundingClientRect(), ct = contact.getBoundingClientRect();
   if (want.tunnel > .02 && ct.top > H) Object.assign(d, { helix: 1, a: ease(clamp((left - .3) / .5, 0, 1)), flip: side, turn: 0 });
-  else if (ct.top < H * 1.1) { const g = clamp((H - ct.top) / ct.height, 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .16 : .355) * side, y: -1 + g * .945, s: small ? .9 : .98, turn: .06, a: small ? .5 : 1 }); }
+  else if (ct.top < H * 1.1) { const g = clamp((H - ct.top) / ct.height, 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .16 : .355) * side, y: -1 + g * .945, s: small ? .9 : .98, turn: .06, a: small ? .32 : 1 }); }
   else if (h < 1 && it.top > H * .98) Object.assign(d, { helix: 0, flip: 1, x: small ? .02 : .015, y: (small ? -.035 : -.19) + h * .5, s: (small ? 1.08 : 1.42) + h * .5, turn: 0, a: 1 - ease(clamp((h - .45) / .4, 0, 1)) });
-  else if (it.bottom > -H * .2) { const g = clamp((H - it.top) / (it.height + H), 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .2 : .345) * side, y: -1.05 + g * 2.1, s: small ? 1.5 : 1.36, turn: 0, a: small ? .45 : 1 }); }
+  else if (it.bottom > -H * .2) { const g = clamp((H - it.top) / (it.height + H), 0, 1); Object.assign(d, { helix: 0, flip: side, x: (small ? .2 : .345) * side, y: -1.05 + g * 2.1, s: small ? 1.5 : 1.36, turn: 0, a: small ? .3 : 1 }); }      // dimmer on phones: the statement is written over it
   else d.a = 0;
 
   for (const e of says) { const b = e.getBoundingClientRect(), g = calm ? 1 : clamp((H * .88 - b.top) / (b.height + H * .34), 0, 1) * e.children.length; [...e.children].forEach((w, i) => { w.style.opacity = i < g ? 1 : .16; }); }
@@ -115,6 +116,25 @@ $('.copy').onclick = async e => {
   setTimeout(() => { b.textContent = t('copy'); }, 2200);
 };
 
+/* ---------- clients ---------- */
+const CL = window.CLIENTS || { logos: [], quotes: [] };
+if (!CL.logos.length && !CL.quotes.length) $('.voices').hidden = true;
+function voices() {
+  // a belt: two identical halves slide by half their width, so the loop never shows a seam.
+  // Each half repeats the set until it is wider than any screen; only the first set is read out.
+  const reps = Math.max(1, Math.ceil(2600 / Math.max(1, CL.logos.length * 150)));
+  const logo = (l, copy) => { const li = el('li'), i = el('img'); i.src = l.src; i.alt = copy ? '' : (l[lang] || l.en); i.width = i.height = 256; i.decoding = 'async'; i.draggable = false; if (copy) li.setAttribute('aria-hidden', 'true'); li.append(i); return li; };
+  $('.logos').replaceChildren(...Array.from({ length: reps * 2 }, (_, r) => CL.logos.map(l => logo(l, r > 0))).flat());
+  $('.logos').style.setProperty('--belt', reps * CL.logos.length);
+  $('.quotes').replaceChildren(...CL.quotes.map(q => {
+    const li = el('li'), b = el('blockquote'), p = el('p', '', q.text), who = el('footer'), name = el('strong', '', q.name), role = el('span', '', (q.role || {})[lang] || '');
+    b.lang = 'ar'; b.dir = 'rtl';                                   // the client's own words, as they wrote them: the whole card reads right to left
+    const face = q.logo ? Object.assign(el('img'), { src: q.logo, alt: '', width: 48, height: 48, loading: 'lazy' }) : el('i', '', [...q.name.trim()][0]);
+    face.className = 'face'; face.setAttribute('aria-hidden', 'true');
+    const id = el('span', 'who'); id.append(name, role); who.append(face, id); b.append(p, who); li.append(b); return li;
+  }));
+}
+
 /* ---------- apply language ---------- */
 const says = $$('.say');
 function speak() {
@@ -124,7 +144,7 @@ function speak() {
   $('h1').replaceChildren(...words(t('h1'))); says.forEach(e => e.replaceChildren(...words(t(e.dataset.i))));
   rows.forEach((b, i) => { b.textContent = P[i][lang].title; });
   const b = $('.lang'); b.textContent = lang === 'ar' ? 'English' : 'عربي'; b.lang = lang === 'ar' ? 'en' : 'ar';
-  if (live) window.World.speak(lang); paintNow(); fillCase();
+  if (live) window.World.speak(lang); paintNow(); fillCase(); voices();
 }
 $('.lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('lang', lang); } catch {} speak(); };
 

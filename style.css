@@ -38,7 +38,7 @@ nav a:hover{background-size:100% 2px}
 .lang:hover{background:var(--mint);color:var(--deep)}
 
 /* hero */
-.hero{height:230vh}
+.hero{height:170vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 .hero h1{position:absolute;inset-inline:var(--pad);bottom:10%;display:flex;justify-content:space-between;font-size:clamp(24px,2.7vw,46px);text-shadow:0 0 24px var(--deep)}
 /* the reel button lives inside the logo; the whole logo is the target */
@@ -58,7 +58,7 @@ nav a:hover{background-size:100% 2px}
 @keyframes thread{from{background-position:0 100%}to{background-position:0 -100%}}
 
 /* statements */
-.intro,.together{padding:34vh var(--pad) 26vh}
+.intro,.together{padding:22vh var(--pad) 22vh}
 .say{font-size:clamp(30px,3.9vw,66px);line-height:1.14;max-width:19em;width:min(60vw,100%);text-wrap:pretty}
 [dir=rtl] .say{line-height:1.5;font-size:clamp(28px,3.4vw,56px)}
 .say span{transition:opacity .35s}
@@ -69,7 +69,7 @@ nav a:hover{background-size:100% 2px}
 .title{padding:12vh var(--pad) 30vh}
 .title h2{font-size:clamp(50px,8.6vw,150px)}
 .title p{margin-top:20px;max-width:30ch;font-size:20px}
-.vortex{height:calc(120vh + var(--films,6)*90vh)}
+.vortex{height:calc(110vh + var(--films,6)*80vh)}
 .vortex .pin.hot{cursor:pointer}
 .now{position:absolute;inset-inline-start:var(--pad);bottom:78px;max-width:min(60vw,900px);transition:opacity .4s}
 .now strong{display:block;font-size:clamp(46px,7.2vw,124px);text-shadow:0 0 34px var(--deep),0 0 12px rgb(10 13 9/.6)}
@@ -85,15 +85,39 @@ nav a:hover{background-size:100% 2px}
 .index [aria-current=true]{color:var(--mint)}
 
 /* what I make */
-.together{padding-top:44vh}
-.make{display:grid;grid-template-columns:minmax(200px,25vw) 1fr;gap:clamp(30px,8vw,140px);padding:6vh var(--pad) 24vh;align-items:end}
+.together{padding-top:30vh}
+.make{display:grid;grid-template-columns:minmax(200px,25vw) 1fr;gap:clamp(30px,8vw,140px);padding:6vh var(--pad) 12vh;align-items:end}
 .make img{width:100%;height:auto}
 .make h2{font-size:24px;letter-spacing:-.01em;color:var(--sage);margin-bottom:20px}
 .make ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 5vw}
 .make li{font:500 clamp(25px,3.1vw,52px)/1.28 var(--display);letter-spacing:-.03em;color:var(--white)}
 
+/* clients: logos, then their words */
+.voices{padding:10vh var(--pad) 6vh}
+.voices h2{font-size:24px;letter-spacing:-.01em;color:var(--sage)}
+/* the logos ride a belt that enters and leaves at the sides; hovering stops it */
+.marquee{margin:28px calc(-1*var(--pad)) 0;padding-block:8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.logos{display:flex;width:max-content;animation:belt calc(var(--belt,18)*2.2s) linear infinite}          /* --belt: logos in one half, so the speed stays the same however many there are */
+.logos li{flex:none;padding-inline:clamp(12px,1.6vw,26px)}          /* padding, not gap: the two halves must be exactly equal */
+.marquee:hover .logos{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+[dir=rtl] .logos{animation-name:belt-rtl}
+@keyframes belt-rtl{to{transform:translateX(50%)}}
+.logos img{width:clamp(80px,8vw,128px);height:auto;border-radius:50%;filter:grayscale(1) brightness(1.08);opacity:.85;transition:filter .35s,opacity .35s,transform .45s var(--out)}
+.logos li:hover img{filter:none;opacity:1;transform:translateY(-4px)}
+.voices .quotes-h{margin-top:12vh}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:28px;max-width:1200px}
+.quotes blockquote{margin:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(22px,2.4vw,36px);background:rgb(214 216 192/.06);border:1px solid rgb(214 216 192/.12);backdrop-filter:blur(10px)}
+.quotes p{font:400 clamp(19px,1.6vw,25px)/1.65 "Changa",var(--body);color:var(--white)}
+.quotes p::before{content:"“";display:block;font:500 54px/.6 var(--display);color:var(--mint);margin-bottom:14px}
+.quotes footer{margin:0;padding:0;display:flex;align-items:center;gap:14px;font-size:16px}
+.quotes .face{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--smoke);color:var(--mint);font:500 20px/1 "Changa";font-style:normal}
+.quotes .who{display:flex;flex-direction:column;gap:2px}
+.quotes strong{font:500 18px/1.3 "Changa",var(--display);letter-spacing:0}
+.quotes .who span{color:var(--sage)}
+
 /* contact */
-.contact{min-height:125vh;padding:52vh var(--pad) 78px;display:flex;flex-direction:column;align-items:flex-start}
+.contact{min-height:100vh;padding:30vh var(--pad) 78px;display:flex;flex-direction:column;align-items:flex-start}
 .contact h2{font-size:clamp(24px,2.5vw,42px)}
 .contact p{margin:14px 0 0;max-width:38ch;font-size:19px}
 .mail{display:block;margin:7vh 0 4vh;font:500 clamp(29px,6.1vw,116px)/1.05 var(--display);letter-spacing:-.05em;color:var(--white);text-decoration:none;transition:color .25s;text-shadow:0 0 40px var(--deep)}
@@ -138,23 +162,26 @@ dt{color:var(--sage)}dd{color:var(--white)}
   .bar{padding:14px var(--pad)}
   .brand span{display:none}
   nav{gap:17px;font-size:15px}
-  .hero{height:200vh}
+  .hero{height:150vh}
   .thread{display:none}
   .hero h1{bottom:max(84px,10%);font-size:clamp(19px,5.6vw,30px)}
   .play{top:47%}
   .play i{width:46px;height:46px}.inner{gap:13px}.play b{font-size:13px}
-  .intro,.together{padding-block:26vh 18vh}
-  .say{width:100%;text-shadow:0 0 20px var(--deep)}
-  .aside,.intro .aside{width:auto;margin:14vh 0 0;margin-inline-start:16%;text-shadow:0 0 16px var(--deep)}
+  .intro,.together{padding-block:18vh 14vh}
+  .say{width:100%;text-shadow:0 0 20px var(--deep),0 0 6px var(--deep),0 1px 2px var(--deep)}
+  .aside,.intro .aside{width:auto;margin:14vh 0 0;margin-inline-start:16%;text-shadow:0 0 16px var(--deep),0 0 6px var(--deep),0 1px 2px var(--deep)}
   .title{padding-block:8vh 24vh}
-  .vortex{height:calc(100vh + var(--films,6)*70vh)}
+  .vortex{height:calc(90vh + var(--films,6)*62vh)}
   .now{max-width:none;inset-inline:var(--pad);bottom:78px}
   .index{display:none}
   .index:focus-within{display:block}
   .make{grid-template-columns:1fr;padding-bottom:16vh}
   .make img{width:62%}
-  .contact{min-height:130vh;padding-top:46vh;padding-bottom:78px}
+  .quotes{grid-template-columns:1fr}
+  .voices .quotes-h{margin-top:8vh}
+  .contact{min-height:100vh;padding-top:28vh;padding-bottom:78px}
   footer{padding-top:6vh}
+  .contact :is(h2,p,.links){text-shadow:0 0 16px var(--deep),0 0 6px var(--deep),0 1px 2px var(--deep)}
   .spread{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px;padding-top:84px}
   .screen{width:calc(100% + 2*var(--pad));margin-inline:calc(-1*var(--pad));justify-self:start}
   .gallery{columns:1}
@@ -167,4 +194,7 @@ dt{color:var(--sage)}dd{color:var(--white)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .marquee{-webkit-mask-image:none;mask-image:none;margin-inline:0}
+  .logos{width:auto;flex-wrap:wrap;row-gap:16px}
+  .logos [aria-hidden]{display:none}
 }
